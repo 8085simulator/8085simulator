@@ -15,6 +15,10 @@ public class trainer extends javax.swing.JFrame implements Runnable {
     char c4='0',c3='0',c2='0',c1='0',d2='0',d1='0';
     boolean reg=false,mem=false,set=false,go=false;
     ExecutorService exec = Executors.newCachedThreadPool();
+    
+    // macOS compatibility fix for button text visibility
+    boolean isMac = System.getProperty("os.name").toLowerCase().contains("mac");
+    Color buttonTextColor = isMac ? Color.BLACK : Color.WHITE;
 
      public trainer() {
         initComponents();
@@ -95,7 +99,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         button1B.setBackground(new java.awt.Color(0, 0, 0));
         button1B.setFont(new java.awt.Font("Dialog", 1, 12));
-        button1B.setForeground(new java.awt.Color(255, 255, 255));
+        button1B.setForeground(buttonTextColor);
         button1B.setLabel("1 B");
         button1B.setName("button1B"); // NOI18N
         button1B.addActionListener(new java.awt.event.ActionListener() {
@@ -111,7 +115,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         button2C.setBackground(new java.awt.Color(0, 0, 0));
         button2C.setFont(new java.awt.Font("Dialog", 1, 12));
-        button2C.setForeground(new java.awt.Color(255, 255, 255));
+        button2C.setForeground(buttonTextColor);
         button2C.setLabel("2 C");
         button2C.setName("button2C"); // NOI18N
         button2C.addActionListener(new java.awt.event.ActionListener() {
@@ -128,7 +132,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
         button8.setActionCommand("8 SP");
         button8.setBackground(new java.awt.Color(0, 0, 0));
         button8.setFont(new java.awt.Font("Dialog", 1, 12));
-        button8.setForeground(new java.awt.Color(255, 255, 255));
+        button8.setForeground(buttonTextColor);
         button8.setLabel("8 SP");
         button8.setName("button8"); // NOI18N
         button8.addActionListener(new java.awt.event.ActionListener() {
@@ -144,7 +148,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         button0A.setBackground(new java.awt.Color(0, 0, 0));
         button0A.setFont(new java.awt.Font("Dialog", 1, 12));
-        button0A.setForeground(new java.awt.Color(255, 255, 255));
+        button0A.setForeground(buttonTextColor);
         button0A.setLabel("0  A");
         button0A.setName("button0A"); // NOI18N
         button0A.addActionListener(new java.awt.event.ActionListener() {
@@ -160,7 +164,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         button5H.setBackground(new java.awt.Color(0, 0, 0));
         button5H.setFont(new java.awt.Font("Dialog", 1, 12));
-        button5H.setForeground(new java.awt.Color(255, 255, 255));
+        button5H.setForeground(buttonTextColor);
         button5H.setLabel("5 H");
         button5H.setName("button5H"); // NOI18N
         button5H.addActionListener(new java.awt.event.ActionListener() {
@@ -176,7 +180,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         button6L.setBackground(new java.awt.Color(0, 0, 0));
         button6L.setFont(new java.awt.Font("Dialog", 1, 12));
-        button6L.setForeground(new java.awt.Color(255, 255, 255));
+        button6L.setForeground(buttonTextColor);
         button6L.setLabel("6 L");
         button6L.setName("button6L"); // NOI18N
         button6L.addActionListener(new java.awt.event.ActionListener() {
@@ -192,7 +196,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         button7M.setBackground(new java.awt.Color(0, 0, 0));
         button7M.setFont(new java.awt.Font("Dialog", 1, 12));
-        button7M.setForeground(new java.awt.Color(255, 255, 255));
+        button7M.setForeground(buttonTextColor);
         button7M.setLabel("7 M");
         button7M.setName("button7M"); // NOI18N
         button7M.addActionListener(new java.awt.event.ActionListener() {
@@ -208,7 +212,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         button3D.setBackground(new java.awt.Color(0, 0, 0));
         button3D.setFont(new java.awt.Font("Dialog", 1, 12));
-        button3D.setForeground(new java.awt.Color(255, 255, 255));
+        button3D.setForeground(buttonTextColor);
         button3D.setLabel("3 D");
         button3D.setName("button3D"); // NOI18N
         button3D.addActionListener(new java.awt.event.ActionListener() {
@@ -224,7 +228,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         buttonC.setBackground(new java.awt.Color(0, 0, 0));
         buttonC.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonC.setForeground(new java.awt.Color(255, 255, 255));
+        buttonC.setForeground(buttonTextColor);
         buttonC.setLabel("C");
         buttonC.setName("buttonC"); // NOI18N
         buttonC.addActionListener(new java.awt.event.ActionListener() {
@@ -240,7 +244,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         button9.setBackground(new java.awt.Color(0, 0, 0));
         button9.setFont(new java.awt.Font("Dialog", 1, 12));
-        button9.setForeground(new java.awt.Color(255, 255, 255));
+        button9.setForeground(buttonTextColor);
         button9.setLabel("9 PC");
         button9.setName("button9"); // NOI18N
         button9.addActionListener(new java.awt.event.ActionListener() {
@@ -256,7 +260,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         buttonA.setBackground(new java.awt.Color(0, 0, 0));
         buttonA.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonA.setForeground(new java.awt.Color(255, 255, 255));
+        buttonA.setForeground(buttonTextColor);
         buttonA.setLabel("A");
         buttonA.setName("buttonA"); // NOI18N
         buttonA.addActionListener(new java.awt.event.ActionListener() {
@@ -272,7 +276,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         buttonB.setBackground(new java.awt.Color(0, 0, 0));
         buttonB.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonB.setForeground(new java.awt.Color(255, 255, 255));
+        buttonB.setForeground(buttonTextColor);
         buttonB.setLabel("B");
         buttonB.setName("buttonB"); // NOI18N
         buttonB.addActionListener(new java.awt.event.ActionListener() {
@@ -288,7 +292,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         buttonD.setBackground(new java.awt.Color(0, 0, 0));
         buttonD.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonD.setForeground(new java.awt.Color(255, 255, 255));
+        buttonD.setForeground(buttonTextColor);
         buttonD.setLabel("D");
         buttonD.setName("buttonD"); // NOI18N
         buttonD.addActionListener(new java.awt.event.ActionListener() {
@@ -304,7 +308,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         buttonE.setBackground(new java.awt.Color(0, 0, 0));
         buttonE.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonE.setForeground(new java.awt.Color(255, 255, 255));
+        buttonE.setForeground(buttonTextColor);
         buttonE.setLabel("E");
         buttonE.setName("buttonE"); // NOI18N
         buttonE.addActionListener(new java.awt.event.ActionListener() {
@@ -320,7 +324,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         buttonReg.setBackground(new java.awt.Color(102, 102, 255));
         buttonReg.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonReg.setForeground(new java.awt.Color(255, 255, 255));
+        buttonReg.setForeground(buttonTextColor);
         buttonReg.setLabel("REG");
         buttonReg.setName("buttonReg"); // NOI18N
         buttonReg.addActionListener(new java.awt.event.ActionListener() {
@@ -336,7 +340,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         button4E.setBackground(new java.awt.Color(0, 0, 0));
         button4E.setFont(new java.awt.Font("Dialog", 1, 12));
-        button4E.setForeground(new java.awt.Color(255, 255, 255));
+        button4E.setForeground(buttonTextColor);
         button4E.setLabel("4 E");
         button4E.setName("button4E"); // NOI18N
         button4E.addActionListener(new java.awt.event.ActionListener() {
@@ -352,7 +356,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         buttonF.setBackground(new java.awt.Color(0, 0, 0));
         buttonF.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonF.setForeground(new java.awt.Color(255, 255, 255));
+        buttonF.setForeground(buttonTextColor);
         buttonF.setLabel("F");
         buttonF.setName("buttonF"); // NOI18N
         buttonF.addActionListener(new java.awt.event.ActionListener() {
@@ -368,7 +372,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         buttonExec.setBackground(new java.awt.Color(102, 102, 255));
         buttonExec.setFont(new java.awt.Font("Arial Narrow", 1, 12));
-        buttonExec.setForeground(new java.awt.Color(255, 255, 255));
+        buttonExec.setForeground(buttonTextColor);
         buttonExec.setLabel("EXEC");
         buttonExec.setName("buttonExec"); // NOI18N
         buttonExec.addActionListener(new java.awt.event.ActionListener() {
@@ -384,7 +388,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         buttonMem.setBackground(new java.awt.Color(102, 102, 255));
         buttonMem.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonMem.setForeground(new java.awt.Color(255, 255, 255));
+        buttonMem.setForeground(buttonTextColor);
         buttonMem.setLabel("SET / MEM");
         buttonMem.setName("buttonMem"); // NOI18N
         buttonMem.addActionListener(new java.awt.event.ActionListener() {
@@ -401,7 +405,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
         buttonHalt.setActionCommand("SET");
         buttonHalt.setBackground(new java.awt.Color(102, 102, 255));
         buttonHalt.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonHalt.setForeground(new java.awt.Color(255, 255, 255));
+        buttonHalt.setForeground(buttonTextColor);
         buttonHalt.setLabel("Halt ");
         buttonHalt.setName("buttonHalt"); // NOI18N
         buttonHalt.addActionListener(new java.awt.event.ActionListener() {
@@ -417,7 +421,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         buttonGo.setBackground(new java.awt.Color(102, 102, 255));
         buttonGo.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonGo.setForeground(new java.awt.Color(255, 255, 255));
+        buttonGo.setForeground(buttonTextColor);
         buttonGo.setLabel("GO");
         buttonGo.setName("buttonGo"); // NOI18N
         buttonGo.addActionListener(new java.awt.event.ActionListener() {
@@ -434,7 +438,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
         buttonPrev.setActionCommand("PREV");
         buttonPrev.setBackground(new java.awt.Color(102, 102, 255));
         buttonPrev.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonPrev.setForeground(new java.awt.Color(255, 255, 255));
+        buttonPrev.setForeground(buttonTextColor);
         buttonPrev.setLabel("DCR");
         buttonPrev.setName("buttonPrev"); // NOI18N
         buttonPrev.addActionListener(new java.awt.event.ActionListener() {
@@ -459,7 +463,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
 
         buttonReset.setBackground(new java.awt.Color(102, 102, 255));
         buttonReset.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonReset.setForeground(new java.awt.Color(255, 255, 255));
+        buttonReset.setForeground(buttonTextColor);
         buttonReset.setLabel("RESET");
         buttonReset.setName("buttonReset"); // NOI18N
         buttonReset.addActionListener(new java.awt.event.ActionListener() {
@@ -485,7 +489,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
         buttonNext.setActionCommand("NEXT / INR");
         buttonNext.setBackground(new java.awt.Color(102, 102, 255));
         buttonNext.setFont(new java.awt.Font("Dialog", 1, 12));
-        buttonNext.setForeground(new java.awt.Color(255, 255, 255));
+        buttonNext.setForeground(buttonTextColor);
         buttonNext.setLabel("INR");
         buttonNext.setName("buttonNext"); // NOI18N
         buttonNext.addActionListener(new java.awt.event.ActionListener() {
