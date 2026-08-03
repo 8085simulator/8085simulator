@@ -83,7 +83,7 @@ public class trainer extends javax.swing.JFrame implements Runnable {
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("8085 MICROPROCESSOR TRAINER KIT");
+        setTitle(Branding.APP_NAME + " - Trainer Kit");
         setAlwaysOnTop(true);
         setBounds(new java.awt.Rectangle(50, 50, 0, 0));
         setResizable(false);

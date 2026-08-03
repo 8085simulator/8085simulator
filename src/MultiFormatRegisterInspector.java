@@ -46,7 +46,7 @@ public class MultiFormatRegisterInspector extends JFrame {
         this.assembler = assembler;
         instance = this;
 
-        setTitle("📊 8085 Multi-Format Register Inspector");
+        setTitle("📊 " + Branding.APP_NAME + " Register Inspector");
         setSize(850, 520);
         setLocationRelativeTo(assembler);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

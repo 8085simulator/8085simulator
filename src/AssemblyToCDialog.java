@@ -16,7 +16,7 @@ public class AssemblyToCDialog extends JFrame {
 
     public AssemblyToCDialog(Assembler asm) {
         this.asm = asm;
-        setTitle("8085 Assembly to C / Microcontroller Code Converter");
+        setTitle(Branding.APP_NAME + " - Assembly to C Converter");
         setSize(900, 650);
         setLocationRelativeTo(asm);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

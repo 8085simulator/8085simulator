@@ -49,7 +49,7 @@ public class MemoryHeatmapVisualizer extends JFrame {
         this.assembler = assembler;
         instance = this;
 
-        setTitle("🔥 8085 Interactive Memory Heatmap & Visualizer");
+        setTitle("🔥 " + Branding.APP_NAME + " Memory Heatmap");
         setSize(950, 700);
         setLocationRelativeTo(assembler);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

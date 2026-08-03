@@ -1,130 +1,102 @@
-
-
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Desktop;
+import java.awt.Dimension;
 import java.awt.EventQueue;
-import java.awt.Rectangle;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.io.IOException;
 import java.net.URI;
-import java.net.URISyntaxException;
-import javax.swing.GroupLayout;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.LayoutStyle;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
-public class About extends JFrame
-{
-  private JButton jButton1;
-  private JLabel jLabel1;
+public class About extends JFrame {
 
-  public About()
-  {
-    initComponents();
-  }
+    public About() {
+        initComponents();
+    }
 
-  private void initComponents()
-  {
-    JLabel appTitleLabel = new JLabel();
-    JLabel appDescLabel = new JLabel();
-    JLabel versionLabel = new JLabel();
-    JLabel appVersionLabel = new JLabel();
-    JLabel vendorLabel = new JLabel();
-    JLabel appVersionLabel1 = new JLabel();
-    JLabel vendorLabel1 = new JLabel();
-    JLabel appVersionLabel2 = new JLabel();
-    JLabel vendorLabel2 = new JLabel();
-    JLabel appVersionLabel3 = new JLabel();
-    this.jButton1 = new JButton();
-    this.jLabel1 = new JLabel();
-    setDefaultCloseOperation(1);
-    setTitle("About");
-    setAlwaysOnTop(true);
-    setBounds(new Rectangle(400, 250, 200, 200));
-    setForeground(Color.white);
-    setResizable(false);
+    private void initComponents() {
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setTitle("About " + Branding.APP_NAME);
+        setAlwaysOnTop(true);
+        setResizable(false);
+        setSize(400, 250);
+        setLocationRelativeTo(null);
 
-    appTitleLabel.setFont(appTitleLabel.getFont().deriveFont(appTitleLabel.getFont().getStyle() | 0x1, appTitleLabel.getFont().getSize() + 4));
-    appTitleLabel.setText("8085 Simulator");
+        // Main Panel
+        JPanel mainPanel = new JPanel();
+        mainPanel.setLayout(new BorderLayout(15, 15));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-    appDescLabel.setText("Programming made easy.");
+        // Logo
+        JLabel logoLabel = new JLabel();
+        Image img = ResourceLoader.loadImage(Branding.LOGO_PATH);
+        if (img != null) {
+            logoLabel.setIcon(new ImageIcon(img.getScaledInstance(80, 80, Image.SCALE_SMOOTH)));
+            setIconImage(img);
+        }
+        logoLabel.setVerticalAlignment(SwingConstants.TOP);
+        mainPanel.add(logoLabel, BorderLayout.WEST);
 
-    versionLabel.setFont(versionLabel.getFont().deriveFont(versionLabel.getFont().getStyle() | 0x1));
-    versionLabel.setText("Product Version :");
+        // Info Panel
+        JPanel infoPanel = new JPanel();
+        infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
 
-    appVersionLabel.setText("2.0");
+        JLabel titleLabel = new JLabel(Branding.FULL_TITLE);
+        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        
+        JLabel taglineLabel = new JLabel(Branding.TAGLINE);
+        taglineLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        taglineLabel.setForeground(Color.LIGHT_GRAY);
 
-    vendorLabel.setFont(vendorLabel.getFont().deriveFont(vendorLabel.getFont().getStyle() | 0x1));
-    vendorLabel.setText("");
-
-    appVersionLabel1.setText("");
-
-    vendorLabel1.setFont(vendorLabel1.getFont().deriveFont(vendorLabel1.getFont().getStyle() | 0x1));
-    vendorLabel1.setText("Contact : ");
-
-    appVersionLabel2.setText("<html> <a href=\"\">http://8085simulatorj.blogspot.in/</a></html>");
-    
-
-    this.jButton1.setMnemonic('c');
-    this.jButton1.setText("Close");
-    this.jButton1.addActionListener(new ActionListener() {
-      public void actionPerformed(ActionEvent evt) {
-        About.this.jButton1ActionPerformed(evt);
-      }
-
-    });
-    appVersionLabel2.addMouseListener(new MouseAdapter() {
+        JLabel versionLabel = new JLabel("Version: " + Branding.VERSION);
+        versionLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        
+        JLabel linkLabel = new JLabel("<html><a href=\"\">" + Branding.WEBSITE + "</a></html>");
+        linkLabel.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        linkLabel.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 try {
-                    Desktop.getDesktop().browse(new URI("http://8085simulatorj.blogspot.in/"));
-                } catch (Exception ex) {
-                    //It looks like there's a problem
-                }
+                    Desktop.getDesktop().browse(new URI(Branding.WEBSITE));
+                } catch (Exception ex) {}
             }
-
-            @Override
-            public void mouseEntered(MouseEvent e) {
-                super.mouseEntered(e);
-                setCursor(new Cursor(Cursor.HAND_CURSOR));
-            }
-
-            @Override
-            public void mouseExited(MouseEvent e) {
-                super.mouseExited(e);
-                setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-            }
-            
         });
-    this.jLabel1.setIcon(new ImageIcon(super.getClass().getResource("/create.dat")));
 
-    GroupLayout layout = new GroupLayout(getContentPane());
-    getContentPane().setLayout(layout);
-    layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(this.jLabel1).addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING).addGroup(layout.createSequentialGroup().addGap(26, 26, 26).addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(appTitleLabel).addComponent(appDescLabel, -1, 248, 32767).addGroup(layout.createSequentialGroup().addComponent(versionLabel).addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED).addComponent(appVersionLabel)).addGroup(layout.createSequentialGroup().addComponent(vendorLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(appVersionLabel1)).addGroup(layout.createSequentialGroup().addComponent(vendorLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(appVersionLabel2)))).addGroup(layout.createSequentialGroup().addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(this.jButton1))).addContainerGap()));
+        infoPanel.add(titleLabel);
+        infoPanel.add(Box.createRigidArea(new Dimension(0, 5)));
+        infoPanel.add(taglineLabel);
+        infoPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        infoPanel.add(versionLabel);
+        infoPanel.add(Box.createRigidArea(new Dimension(0, 5)));
+        infoPanel.add(linkLabel);
 
-    layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(appTitleLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(appDescLabel).addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(versionLabel).addComponent(appVersionLabel)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(vendorLabel).addComponent(appVersionLabel1)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(vendorLabel1).addComponent(appVersionLabel2)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 28, 32767).addComponent(this.jButton1).addContainerGap()).addComponent(this.jLabel1, GroupLayout.Alignment.TRAILING, -1, -1, 32767));
+        mainPanel.add(infoPanel, BorderLayout.CENTER);
 
-    
-    pack();
-  }
+        // Buttons Panel
+        JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        JButton closeBtn = new JButton("Close");
+        closeBtn.addActionListener((ActionEvent e) -> dispose());
+        btnPanel.add(closeBtn);
 
-  
-  private void jButton1ActionPerformed(ActionEvent evt) {
-    dispose();
-  }
+        mainPanel.add(btnPanel, BorderLayout.SOUTH);
 
-  public static void main(String[] args)
-  {
-    EventQueue.invokeLater(new Runnable() {
-      public void run() {
-        new About().setVisible(true);
-      }
-    });
-  }
+        setContentPane(mainPanel);
+    }
+
+    public static void main(String[] args) {
+        EventQueue.invokeLater(() -> new About().setVisible(true));
+    }
 }

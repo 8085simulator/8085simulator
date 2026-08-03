@@ -1,3 +1,6 @@
 Manifest-Version: 1.0
-Main-Class: SplashScreen
+Main-Class: Launcher
+Implementation-Title: Aura Studio - 8085 Simulator Pro
+Implementation-Version: 2.0 Pro
+Implementation-Vendor: Aura Studio
 X-COMMENT: Main-Class will be added automatically by build
